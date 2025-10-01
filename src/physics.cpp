@@ -4,29 +4,28 @@
 float Physics::gravity = 2000.0f;
 float Physics::deltaTime = 1.0f / 60.0f;
 
-std::pair<std::pair<float,float>, std::pair<float,float>> Physics::applyPhysics(Entity& e) {
+std::pair<Vector2, Vector2> Physics::applyPhysics(Entity& e) {
     // Read current state
-    float x = e.getX();
-    float y = e.getY();
-    float vx = e.getVelocityX();
-    float vy = e.getVelocityY();
-    float ax = e.getAccelerationX();
-    float ay = e.getAccelerationY();
-    if (!e.isMovable()) return {{x, y}, {vx, vy}};
+    Vector2 position = e.getPosition();
+    Vector2 velocity = e.getVelocity();
+    Vector2 acceleration = e.getAcceleration();
+    if (!e.isMovable()) return {position, velocity};
 
     // Apply gravity if the entity is affected by it
     if (e.getisAffectedByGravity()) {
-        ay += gravity;
+        acceleration.y += gravity;
     }
 
     // Semi-implicit Euler integration using the entity's own acceleration
-    vx += ax * deltaTime;
-    vy += ay * deltaTime;
+    velocity.x += acceleration.x * deltaTime;
+    velocity.y += acceleration.y * deltaTime;
 
-    float targetX = x + vx * deltaTime;
-    float targetY = y + vy * deltaTime;
+    Vector2 targetPosition{
+        position.x + velocity.x * deltaTime,
+        position.y + velocity.y * deltaTime
+    };
 
-    return {{targetX, targetY}, {vx, vy}};
+    return {targetPosition, velocity};
 }
 
 void Physics::setGravity(float g) { 

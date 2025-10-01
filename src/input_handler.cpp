@@ -57,24 +57,26 @@ static void applyMovement(Entity* ent, const input_handler::KeyMap& km)
     const bool left = input::down(km.left);
     const bool right = input::down(km.right);
 
+    Vector2 velocity = ent->getVelocity();
+
     // Horizontal velocity
-    float vx = 0.0f;
-    if (left && !right)  vx = -gMoveSpeed;
-    if (right && !left)  vx =  gMoveSpeed;
-    ent->setVelocityX(vx);
+    velocity.x = 0.0f;
+    if (left && !right)  velocity.x = -gMoveSpeed;
+    if (right && !left)  velocity.x =  gMoveSpeed;
 
     // Vertical for top-down; jump edge for platformer
     if (!ent->getisAffectedByGravity()) {
-        float vy = 0.0f;
-        if (up && !down)    vy = -gMoveSpeed;
-        if (down && !up)    vy =  gMoveSpeed;
-        ent->setVelocityY(vy);
+        velocity.y = 0.0f;
+        if (up && !down)    velocity.y = -gMoveSpeed;
+        if (down && !up)    velocity.y =  gMoveSpeed;
     } else {
         if (input::pressed(km.jump) && ent->isJumping() == false) {
-            ent->setVelocityY(-gJumpImpulse);
+            velocity.y = -gJumpImpulse;
             ent->setJumping(true);
         }
     }
+
+    ent->setVelocity(velocity);
 }
 
 void handleInput()

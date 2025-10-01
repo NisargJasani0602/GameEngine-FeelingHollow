@@ -2,8 +2,8 @@
 #pragma once
 
 #include <SDL3/SDL.h>
-#include "engine/entity.h"
-#include "engine/scaling.h"
+#include "entity.h"
+#include "scaling.h"
 
 namespace input_handler {
 

@@ -129,7 +129,7 @@ void Engine::run()
             }
 
             // Clear frame
-            SDL_SetRenderDrawColor(renderer_, 0, 0, 255, 255);
+            SDL_SetRenderDrawColor(renderer_, 31, 80, 112, 255);
             SDL_RenderClear(renderer_);
 
             // Update, animate and render entities
